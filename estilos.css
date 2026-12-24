@@ -1,7 +1,9 @@
+@font-face{font-family:"Darker Grotesque";src:url(assets/darker-grotesque.woff2) format("woff2");font-weight:300 900;font-display:swap}
 @font-face{font-family:Inter;src:url(assets/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{--azul:#1341E3;--sup:#1341E3;--tinta:#1E2530;--gris:#5F6877;--linea:#D9DDE2;--fondo:#F1F4F8;--papel:#fff;--logo:#1341E3;--pasa:#1E2530;--foto:url(assets/fondo-claro.webp);--sombra:rgb(30 37 48/.22);--luz:rgb(255 255 255/.75);
  --m:max(96px,calc((100vw - 1440px)/2));--sec:128px;--tit:"Darker Grotesque",Inter,Arial,sans-serif;--sale:cubic-bezier(.2,.7,.1,1);color-scheme:light}
 [data-tema=oscuro]{--azul:#93AAFF;--tinta:#F1F4F8;--gris:#A9B2C1;--linea:#313B4B;--fondo:#19202D;--papel:#10151E;--logo:#fff;--pasa:#0A2796;--foto:url(assets/fondo-oscuro.webp);--sombra:rgb(0 0 0/.5);--luz:rgb(147 170 255/.16);color-scheme:dark}
+@media(max-width:767px){:root{--foto:url(assets/fondo-claro-movil.webp)}[data-tema=oscuro]{--foto:url(assets/fondo-oscuro-movil.webp)}}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:71px;-webkit-text-size-adjust:100%}
 body{font:400 17px/1.55 Inter,"Helvetica Neue",Arial,sans-serif;color:var(--tinta);background:var(--papel);transition:background-color .4s,color .4s;overflow-x:clip}
