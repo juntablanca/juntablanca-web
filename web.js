@@ -216,7 +216,7 @@ $$('a[href="index.html#visita"]').forEach(function (a) { a.addEventListener('cli
 /* Mapa para confirmar la dirección: Instituto Geográfico Nacional. Google Maps solo se abre si se pulsa el enlace. */
 function mapa(tras, campo) {
   var caja = D.createElement('div'), marco = D.createElement('div'), pie = D.createElement('p'), preg = D.createElement('b'), a = D.createElement('a'), cred = D.createElement('small');
-  caja.className = 'mapa'; caja.hidden = true; marco.className = 'mapa-marco'; marco.setAttribute('role', 'img'); preg.textContent = T['mapa-es']; a.textContent = T['mapa-abre']; a.target = '_blank'; a.rel = 'noopener noreferrer'; cred.textContent = T['mapa-cred'];
+  caja.className = 'mapa'; caja.hidden = true; marco.className = 'mapa-marco'; marco.setAttribute('role', 'img'); preg.textContent = T['mapa-es']; a.textContent = T['mapa-abre']; a.href = 'https://www.google.com/maps'; a.target = '_blank'; a.rel = 'noopener noreferrer'; cred.textContent = T['mapa-cred'];
   pie.append(preg, a); caja.append(marco, pie); tras.after(caja);
   return function (o) {
     marco.textContent = ''; caja.hidden = !o; marco.hidden = false; if (campo) campo.value = ''; if (!o) return;
