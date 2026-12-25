@@ -17,6 +17,12 @@
   force = true
 
 [[redirects]]
+  from = "https://juntablanca.netlify.app/*"
+  to = "https://juntablanca.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/en/*"
   to = "/en/404.html"
   status = 404
@@ -29,4 +35,4 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
     Strict-Transport-Security = "max-age=63072000; includeSubDomains; preload"
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://*.clarity.ms https://www.google.com https://www.gstatic.com; connect-src 'self' https://www.cartociudad.es https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.clarity.ms https://www.google.com; img-src 'self' data: https://www.ign.es https://www.googletagmanager.com https://*.google-analytics.com https://*.clarity.ms https://www.gstatic.com; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src 'self' https://www.google.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'sha256-4quh1fDyobDfIbL3rwxYm99pt4TPOEMrEuYP7Q1hdEg=' 'sha256-5koEaX2F8A/9yx49X0iVhxfz8NSgofhjc5krMu26Zxo=' 'sha256-CnUyBB+3Fb53oDOhnijc7q7CYlpZKhAXVznI8LDuDVA=' 'sha256-H46SSp9KAAzNLPJYUSTJcjOyuXtbzxnjjnkGVVKG+3g=' https://www.googletagmanager.com https://www.google-analytics.com https://*.clarity.ms; connect-src 'self' https://www.cartociudad.es https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.clarity.ms https://www.google.com; img-src 'self' data: https://www.ign.es https://www.googletagmanager.com https://*.google-analytics.com https://*.clarity.ms; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src 'none'; object-src 'none'; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"

@@ -1,4 +1,3 @@
-/* Safari puede ejecutar esto antes de tener los estilos: sin ellos no hay colores ni medidas, así que se espera a la hoja */
 (function (arranca) {
 var hoja = document.querySelector('link[rel=stylesheet]'), hecho = false;
 function ya() { if (!hecho) { hecho = true; arranca(); } }
@@ -11,7 +10,6 @@ var T = JSON.parse($('#txt').textContent), quieto = matchMedia('(prefers-reduced
 var lim = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
 if (!$('.portada')) H.classList.add('interior');
 
-/* Modo claro u oscuro, e idioma sin perder el sitio */
 $('#modo').addEventListener('click', function () {
   var o = H.dataset.tema !== 'oscuro'; if (o) H.dataset.tema = 'oscuro'; else delete H.dataset.tema;
   try { localStorage.tema = o ? 'oscuro' : 'claro'; } catch (e) {}
@@ -21,7 +19,6 @@ $('#idioma').addEventListener('click', function () {
   this.hash = a ? a.id : '';
 });
 
-/* Letras que engordan cerca del cursor */
 var grupos = $$('[data-letras]').map(function (el) {
   var i = 0, plano = el.textContent.replace(/\s+/g, ' ').trim();
   var trozos = [].slice.call(el.childNodes); el.textContent = '';
@@ -51,13 +48,11 @@ function letras(x, y) {
   });
 }
 
-/* Palabras que se encienden al bajar */
 var frases = $$('[data-palabras]').map(function (el) {
   var ps = el.textContent.split(' '); el.textContent = '';
   return { el: el, p: ps.map(function (p, i) { var s = D.createElement('span'); s.className = 'pal'; s.textContent = p; if (i) el.appendChild(D.createTextNode(' ')); el.appendChild(s); return s; }) };
 });
 
-/* Aparición */
 var io = new IntersectionObserver(function (es) {
   es.forEach(function (e) {
     if (!e.isIntersecting) return; io.unobserve(e.target); e.target.classList.add('lista');
@@ -67,11 +62,9 @@ var io = new IntersectionObserver(function (es) {
 grupos.forEach(function (g) { io.observe(g.el); });
 $$('.ver,.conds li,.fichas li,.ideas li,.vias li').forEach(function (e) { e.classList.add('ver'); io.observe(e); });
 
-/* Preguntas frecuentes: cada una se enciende al llegar a ella y se queda encendida */
 var ioDudas = new IntersectionObserver(function (es) { es.forEach(function (x) { var on = x.isIntersecting || x.boundingClientRect.top < 0, l = x.target; l.classList.toggle('on', on); while (on && (l = l.previousElementSibling)) l.classList.add('on'); }); }, { rootMargin: '0px 0px -34% 0px' });
 $$('.dudas li').forEach(function (l) { ioDudas.observe(l); });
 
-/* Movimiento al bajar y con el ratón */
 var marcos = $$('.marco'), flotan = $$('[data-v]'), cab = $('.cab');
 var rx = 0, ry = 0, mx = 0, my = 0, px = innerWidth / 2, py = innerHeight / 2, sucio = true, mueve = false;
 addEventListener('scroll', function () { sucio = true; }, { passive: true }); addEventListener('resize', function () { sucio = true; });
@@ -79,7 +72,6 @@ addEventListener('pointermove', function (e) {
   if (e.pointerType === 'touch') return;
   px = e.clientX; py = e.clientY; rx = px / innerWidth - .5; ry = py / innerHeight - .5; mueve = true;
 }, { passive: true });
-/* Servicios: las piezas del dibujo van con el scroll. Se colocan al bajar y se separan al subir; el dibujo entero se desliza algo más despacio que su ficha */
 var laminas = quieto ? [] : $$('.fichas li').map(function (li, col) {
   var ns = $$('.n', li), is = ns.map(function (n) { return parseFloat(n.style.getPropertyValue('--i')) || 0; }), tope = Math.max.apply(null, is) || 1; li.classList.add('va-scroll');
   return { li: li, foto: $('.lamina', li), svg: $('svg', li), ns: ns, is: is, tope: tope, col: col, p: 0, q: 0, y: 0, dy: 0, puesto: false };
@@ -95,7 +87,6 @@ function capas(l, vh) {
   l.svg.style.translate = '0 ' + l.dy.toFixed(2) + 'px';
   l.ns.forEach(function (n, k) {
     var i = l.is[k] / l.tope, f = lim((l.p - i * .55) / .449, 0, 1), lejos = Math.pow(1 - f, 3) * (55 + 70 * i);
-    /* en la fachada las piedras entran de frente; en las estancias, todo baja a su sitio */
     n.style.transform = f === 1 ? 'none' : l.col === 1 ? 'translate(' + (-lejos * .866).toFixed(2) + 'px,' + (lejos * .5).toFixed(2) + 'px)' : 'translate(0,' + (-lejos).toFixed(2) + 'px)';
     n.style.opacity = lim(f * 2.6, 0, 1).toFixed(3);
   });
@@ -117,7 +108,6 @@ function cuadro(ms) {
 }
 requestAnimationFrame(cuadro);
 
-/* Cursor con la forma del isotipo */
 if (fino) {
   var cur = $('#cursor'); cur.classList.add('fuera');
   var mira = function (el) {
@@ -140,7 +130,6 @@ if (fino) {
   H.addEventListener('mouseleave', function () { cur.classList.add('fuera'); });
 }
 
-/* Barra flotante: aparece al dejar la portada y se aparta en el formulario y en el pie */
 var isla = $('.isla');
 if (isla) {
   var secs = $$('section[id]'), portada = $('.portada'), sig = $('.isla-sigue', isla), nom = $('b', sig), viejo;
@@ -156,7 +145,6 @@ if (isla) {
   $('.isla-sube', isla).addEventListener('click', function (e) { e.preventDefault(); scrollTo({ top: 0, behavior: quieto ? 'auto' : 'smooth' }); });
 }
 
-/* Antes y después: se mueve solo hasta que alguien lo toca */
 $$('.compara').forEach(function (c) {
   var r = $('input', c), solo = !quieto, visto = false, t = 0, ult = 0, x = 50, id = null, x0 = 0, tira = false;
   function pon(v) { x = lim(v, 0, 100); c.style.setProperty('--x', x + '%'); }
@@ -183,7 +171,6 @@ $$('.compara').forEach(function (c) {
   r.addEventListener('input', function () { para(); pon(+r.value); });
 });
 
-/* Tira de fotos: se arrastra con el ratón */
 $$('.tira').forEach(function (t) {
   var x0 = null, s0;
   t.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse' && t.scrollWidth > t.clientWidth) { x0 = e.clientX; s0 = t.scrollLeft; t.setPointerCapture(e.pointerId); } });
@@ -191,7 +178,6 @@ $$('.tira').forEach(function (t) {
   t.addEventListener('pointerup', function () { x0 = null; }); t.addEventListener('pointercancel', function () { x0 = null; });
 });
 
-/* La solicitud de visita se abre encima de la página */
 function ventana(f, empieza) {
   var v = D.createElement('dialog'), hoja = D.createElement('div'), cab = D.createElement('div'), tit = D.createElement('p'), x = D.createElement('button'), hueco = D.createElement('div'), cur = $('#cursor'), cuerpo = f.cuerpo, avance = $('.avance', f), sale;
   v.id = 'ventana'; hoja.className = 'hoja'; cab.className = 'hoja-cab'; x.type = 'button'; x.setAttribute('aria-label', T.cerrar);
@@ -219,7 +205,6 @@ function ventana(f, empieza) {
 }
 $$('a[href="index.html#visita"]').forEach(function (a) { a.addEventListener('click', function () { try { sessionStorage.visita = 1; } catch (e) {} }); });
 
-/* Mapa para confirmar la dirección: Instituto Geográfico Nacional. Google Maps solo se abre si se pulsa el enlace. */
 function mapa(tras, campo) {
   var caja = D.createElement('div'), marco = D.createElement('div'), pie = D.createElement('p'), preg = D.createElement('b'), a = D.createElement('a'), cred = D.createElement('small');
   caja.className = 'mapa'; caja.hidden = true; marco.className = 'mapa-marco'; marco.setAttribute('role', 'img'); preg.textContent = T['mapa-es']; a.textContent = T['mapa-abre']; a.href = 'https://www.google.com/maps'; a.target = '_blank'; a.rel = 'noopener noreferrer'; cred.textContent = T['mapa-cred'];
@@ -238,7 +223,6 @@ function mapa(tras, campo) {
   };
 }
 
-/* Sugerencias de dirección: CartoCiudad (IGN). Si no responde, se escribe a mano. */
 function direcciones(c, enValencia) {
   var caja = D.createElement('div'), ul = D.createElement('ul'), pie = D.createElement('small'), vivo = D.createElement('p'), lista = [], act = -1, espera, pide, elegida = '';
   caja.className = 'sug'; caja.hidden = true; ul.id = c.id + '-lista'; ul.setAttribute('role', 'listbox'); ul.setAttribute('aria-label', T['dir-lista']); pie.textContent = T['dir-fuente'];
@@ -284,7 +268,6 @@ function direcciones(c, enValencia) {
     var llano = function (t) { return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); };
     var tipo = q !== sin ? llano(q.split(' ')[0]).replace('avinguda', 'avenida').replace('carrer', 'calle').replace('placa', 'plaza') : '', pal = llano(sin).split(' ').filter(function (w) { return !menor.test(w); }), os = [];
     var nota = function (o) { var v = ' ' + llano(o.via + ' ' + o.pob).replace(/[^a-z0-9]+/g, ' '); return (tipo && llano(o.via).indexOf(tipo) === 0 ? 2 : 0) + pal.filter(function (w) { return v.indexOf(' ' + w) > -1; }).length * 3 - v.length / 100; };
-    /* Enseña lo que va llegando: el servicio a veces tarda */
     var suma = function (r) {
       if (yo !== pide || D.activeElement !== c) return; os = os.concat(r); if (!os.length) return; var vistos = {};
       pinta(os.map(function (o) { return [nota(o), o]; }).filter(function (x) { return x[0] > 1; }).sort(function (a, b) { return b[0] - a[0]; }).map(function (x) { return x[1]; }).filter(function (o) { var k = o.via + o.pob; return vistos[k] ? false : vistos[k] = true; }).slice(0, 5));
@@ -292,7 +275,6 @@ function direcciones(c, enValencia) {
     var con = function (t, fil) { return trae(t, yo.signal).catch(function () { return []; }).then(function (r) { suma(fil(r)); }); };
     try {
       if (num) { var justo = function (r) { return r.filter(function (o) { return o.n === +num; }); }; await con(q, justo); if (!os.length && sin !== q && yo === pide) await con(sin, justo); }
-      /* Algunas calles solo salen con número: se pide también el 1 y se le quita */
       else await Promise.all([con(sin, function (r) { return r.filter(function (o) { return !o.n; }); }), con(q + ' 1', function (r) { return r.filter(function (o) { return o.n === 1 && / 1$/.test(o.via); }).map(function (o) { return { via: o.via.replace(/ 1$/, ''), pob: o.pob.replace(/^\d{5} /, ''), n: 0 }; }); })]);
       if (yo === pide && !os.length) cierra();
     } finally { clearTimeout(reloj); }
@@ -309,17 +291,11 @@ function direcciones(c, enValencia) {
 
 var LOCAL = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+|.+\.local)$/.test(location.hostname);
 
-/* Agenda de visitas. DIAS_VISITA: 0 domingo, 1 lunes ... 6 sábado. ANTELACION: días de margen desde hoy.
-   Los días ocupados llegan de /api/dias, que lee Google Calendar. En local son inventados. */
 var DIAS_VISITA = [1, 2, 3, 4, 5], ANTELACION = 2;
-/* Horas de visita. HORAS: las de siempre. HORAS_DIA: días con otras horas, por ejemplo { 6: ['12:00'] } */
 var HORAS = ['18:00'], HORAS_DIA = {}, llenos = {};
-/* Festivos en Valencia: sin visitas. 'MM-DD' vale todos los años; con año, solo ese.
-   Cada verano hay que añadir los del año siguiente: los de fecha variable y los dos locales. */
 var FESTIVOS = ['01-01', '01-06', '05-01', '10-09', '10-12', '12-08', '12-25',
   '2027-01-22', '2027-03-19', '2027-03-26', '2027-03-29', '2027-04-05', '2027-11-01', '2027-12-06'];
 function festivo(v) { return FESTIVOS.indexOf(v) > -1 || FESTIVOS.indexOf(v.slice(5)) > -1; }
-/* Horas que quedan libres un día. Ocupado llega como '2027-01-09' (todo el día) o '2027-01-09 12:00' */
 function horasLibres(v) { return !v ? HORAS : llenos[v] || festivo(v) ? [] : (HORAS_DIA[new Date(v + 'T12:00').getDay()] || HORAS).filter(function (h) { return !llenos[v + ' ' + h]; }); }
 function ocupados() {
   if (LOCAL) {
@@ -329,7 +305,6 @@ function ocupados() {
   return fetch('/api/dias', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { return Array.isArray(j.ocupados) ? j.ocupados : null; }).catch(function () { return null; });
 }
 
-/* Calendario a la vista: guarda el día en el campo de fecha del formulario */
 function calendario(c, elegido) {
   var len = H.lang === 'en' ? 'en-GB' : 'es-ES', caja = D.createElement('div'), cab = D.createElement('div'), tit = D.createElement('p'), dias = D.createElement('div'), ini = new Date(), foco;
   ini = new Date(ini.getFullYear(), ini.getMonth(), ini.getDate() + ANTELACION, 12); var tope = new Date(ini.getFullYear(), ini.getMonth() + 6, 0, 12), mes = new Date(ini.getFullYear(), ini.getMonth(), 1, 12);
@@ -367,14 +342,11 @@ function calendario(c, elegido) {
   ocupados().then(c.agenda);
 }
 
-/* Pago de la visita (Stripe). En PAGO, los tipos de visita que se pagan. En modo prueba usa el enlace que no cobra. */
 var PAGO = ['Reforma', 'Medición', 'Trabajo pequeño', 'Fachada o rehabilitación'], STRIPE = 'https://buy.stripe.com/eVqcN71rC5cHe8cgFB28800', STRIPE_PRUEBA = 'https://buy.stripe.com/test_dRmaEW5Mw4aJaIt3Tz0x200';
 
-/* Formularios: una pregunta cada vez */
 $$('.tf').forEach(function (f) {
   var ps = $$('.paso', f), n = 0, fin = ps.length - 1, ant = $('.ant', f), seg = $('.seg', f), espera;
   var visita = f.getAttribute('name') === 'visita', cu = $('.cuenta', f), ba = $('.barra', f), hasta = 0;
-  /* La visita enseña todas las preguntas seguidas y enciende la siguiente al responder. El contacto va de una en una. */
   var seguido = visita && !!window.HTMLDialogElement; if (seguido) f.classList.add('seguido');
   var campos = function (p) { return $$('input,textarea', p); };
   var valor = function (p) { var c = campos(p); return c[0].type === 'radio' ? (c.filter(function (x) { return x.checked; })[0] || { value: '' }).value : c[0].value.trim(); };
@@ -386,13 +358,11 @@ $$('.tf').forEach(function (f) {
     if (!visita) return ''; var t = dato('tipo'), z = dato('zona');
     return t === 'Reforma' ? T['n-reforma'] : t === 'Medición' ? T[z === 'Alrededores' ? 'n-med-a' : 'n-med-v'] : t === 'Trabajo pequeño' ? T['n-peq'] : t ? T['n-fach'] : '';
   }
-  /* Casos comunes: solo los de lo elegido en la primera pregunta */
   var caso = f.elements.caso, grupos = caso ? $$('optgroup', caso) : [], tipoCaso = '';
   function casos() {
     var t = dato('tipo'); if (!caso || t === tipoCaso) return; tipoCaso = t; f.elements.mensaje.placeholder = T.ej[t] || f.elements.mensaje.placeholder; var v = caso.value, g = grupos.filter(function (x) { return x.label === t; })[0];
     caso.replaceChildren.apply(caso, [caso.options[0]].concat(g ? $$('option', g).map(function (o) { return o.cloneNode(true); }) : grupos)); caso.value = v; if (caso.selectedIndex < 0) caso.selectedIndex = 0;
   }
-  /* Horas: solo las libres del día elegido */
   function horas() {
     if (!dia) return; var l = horasLibres(dia.value), k = 0;
     $$('.op', f).forEach(function (o) {
@@ -435,19 +405,16 @@ $$('.tf').forEach(function (f) {
   }
   function saluda(p) { var q = $('[data-q]', p), nom = dato('nombre').split(' ')[0]; if (q && nom) q.textContent = q.dataset.q.replace('{nombre}', nom); }
 
-  /* Lámina que acompaña: cambia con el tipo de trabajo y resume lo elegido */
   var linea, fotos = {}, previa = '', vista = false;
   if (seguido) (function () {
     var v = D.createElement('div'), m = D.createElement('div'); v.className = 'acompana'; v.setAttribute('aria-hidden', 'true'); m.className = 'acompana-foto';
     var pon = function (k, l) { l = l.cloneNode(true); m.appendChild(l); var ns = $$('.n', l), o = function (x) { return parseFloat(x.style.getPropertyValue('--i')) || 0; }; fotos[k] = { l: l, ns: ns.sort(function (a, b) { return o(a) - o(b); }) }; };
     pon('', $('#lamina-visita').content.firstElementChild); $$('.dibujo').forEach(function (a) { pon(a.dataset.tipo, $('.lamina', a)); });
     new IntersectionObserver(function (es, io) { if (es[es.length - 1].isIntersecting) { vista = true; io.disconnect(); dibuja(); } }, { threshold: .3 }).observe(m);
-    /* al pasar por una opción, antes de elegir, se ve ese trabajo terminado */
     $$('[data-n=tipo] .op', f).forEach(function (o) { ['pointerenter', 'pointerleave'].forEach(function (ev) { o.addEventListener(ev, function (e) { if (e.pointerType === 'touch') return; previa = ev === 'pointerenter' ? $('input', o).value : ''; dibuja(); }); }); });
     linea = D.createElement('p'); v.append(m, linea);
     var c = D.createElement('div'), av = D.createElement('div'); c.className = 'compra'; av.className = 'avance'; av.append(cu, ba); f.prepend(av); f.replaceWith(c); c.append(v, f); f.cuerpo = c;
   })();
-  /* Sin elegir nada, la visita. Al elegir, ese trabajo se construye con cada respuesta y queda entero al final */
   function dibuja() {
     if (!seguido) return; var t = dato('tipo'), q = t || previa, k = fotos[q] ? q : '', nuevas = 0;
     Object.keys(fotos).forEach(function (x) { fotos[x].l.classList.toggle('on', x === k); });
@@ -461,7 +428,6 @@ $$('.tf').forEach(function (f) {
     if (dia.value) l.push(new Date(dia.value + 'T12:00').toLocaleDateString(H.lang === 'en' ? 'en-GB' : 'es-ES', { weekday: 'long', day: 'numeric', month: 'long' }) + (/^\d/.test(dato('franja')) ? ', ' + dato('franja') : ''));
     var b = D.createElement('b'); b.textContent = T.tuvisita; linea.textContent = T['vis-que']; if (l.length) linea.replaceChildren(b, ' ' + l.map(function (x) { return x.replace(/ /g, '\u00a0'); }).join(' · '));
   }
-  /* Qué preguntas están encendidas: hasta la primera sin responder */
   function repasa() {
     casos(); horas(); hasta = ps.findIndex(function (p, k) { return k === fin || mira(p); });
     ps.forEach(function (p, k) { p.inert = k > hasta; p.classList.toggle('espera', k > hasta); p.classList.toggle('lejos', k > hasta + 1); p.classList.toggle('on', k === n); $('.nota', p).textContent = k === fin && paga() ? T['n-pago'] : p.dataset.n === 'direccion' ? nota() : ''; });
@@ -483,7 +449,6 @@ $$('.tf').forEach(function (f) {
   }
   function sigue() { if (falla(ps[n])) { var c = $('input:checked', ps[n]) || campos(ps[n])[0]; c.focus({ preventScroll: true }); return; } if (!seguido) return va(n + 1, true); repasa(); va(hasta, true); }
   ant.onclick = function () { va(n - 1, true); }; seg.onclick = sigue; $$('.ir', f).forEach(function (b) { b.onclick = sigue; });
-  /* Al elegir pasa sola a la siguiente, salvo si hay comentarios que escribir */
   function solo() {
     clearTimeout(espera); if (!seguido) { if (!$('.comenta', ps[n])) espera = setTimeout(sigue, 380); return; }
     espera = setTimeout(function () {
@@ -509,7 +474,6 @@ $$('.tf').forEach(function (f) {
     var b = $('.final .boton', f), er = $('.final .error', f), local = LOCAL;
     b.disabled = true; er.textContent = T.enviando;
     var cobra = paga(), ref = '';
-    /* Antes de pagar, mira otra vez si el día sigue libre */
     if (visita && dia) { dia.agenda(await ocupados()); if (!dia.value) { b.disabled = false; er.textContent = ''; var pd = ps.findIndex(function (p) { return p.contains(dia); }); va(pd, true); $('.error', ps[pd]).textContent = T['dia-lleno']; return; } }
     if (visita) { ref = 'JB-' + Array.from(crypto.getRandomValues(new Uint8Array(8))).map(function (x) { return 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x % 32]; }).join('') + '-' + dia.value.replace(/-/g, '') + '-' + (dato('franja') === 'Otra hora' ? 'otra' : dato('franja').replace(':', '')); f.elements.referencia.value = ref; f.elements.estado.value = cobra ? 'PENDIENTE DE PAGO: comprobar en Stripe' : 'Sin pago'; }
     try {
@@ -518,7 +482,6 @@ $$('.tf').forEach(function (f) {
     } catch (x) { er.textContent = T.fallo; b.disabled = false; }
   });
   function alInicio() { var h = f.closest('.hoja'); if (h) h.scrollTop = 0; else if (seguido) scrollTo({ top: scrollY + f.cuerpo.getBoundingClientRect().top - 72, behavior: 'auto' }); }
-  /* La solicitud queda pendiente hasta que Stripe confirma el pago */
   function alPago(local, ref) {
     var u = (local ? STRIPE_PRUEBA : STRIPE) + '?client_reference_id=' + ref + '&locale=' + (H.lang === 'en' ? 'en' : 'es');
     var g = D.createElement('div'), p = D.createElement('p'), q = D.createElement('p'), a = D.createElement('a'); g.className = 'gracias'; g.tabIndex = -1;
@@ -542,7 +505,6 @@ $$('.tf').forEach(function (f) {
 });
 })();
 
-/* Cookies: Analytics y Clarity solo entran si la persona acepta, y nunca en local ni en pruebas */
 (function () {
   var v = document.getElementById('galletas'), aj = document.getElementById('ajustes'), H = document.documentElement, ANO = 31536e6;
   if (!v) return;
@@ -552,7 +514,7 @@ $$('.tf').forEach(function (f) {
     if (!/^(www\.)?juntablanca\.com$/.test(location.hostname) || window.gtag) return;
     window.dataLayer = window.dataLayer || []; window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
-    window.gtag('js', new Date()); window.gtag('config', 'G-RKF6TN90WR', { allow_google_signals: false, allow_ad_personalization_signals: false });
+    window.gtag('js', new Date()); window.gtag('config', 'G-RKF6TN90WR', { cookie_flags: 'SameSite=Lax;Secure', allow_google_signals: false, allow_ad_personalization_signals: false });
     carga('https://www.googletagmanager.com/gtag/js?id=G-RKF6TN90WR');
     window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
     window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
