@@ -1,3 +1,9 @@
+/* Safari puede ejecutar esto antes de tener los estilos: sin ellos no hay colores ni medidas, así que se espera a la hoja */
+(function (arranca) {
+var hoja = document.querySelector('link[rel=stylesheet]'), hecho = false;
+function ya() { if (!hecho) { hecho = true; arranca(); } }
+if (!hoja || hoja.sheet) ya(); else { hoja.addEventListener('load', ya); hoja.addEventListener('error', ya); addEventListener('load', ya); }
+}(function () {
 (function () {
 'use strict';
 var D = document, H = D.documentElement, $ = function (s, c) { return (c || D).querySelector(s); }, $$ = function (s, c) { return [].slice.call((c || D).querySelectorAll(s)); };
@@ -567,3 +573,4 @@ $$('.tf').forEach(function (f) {
   aj.hidden = false; aj.addEventListener('click', function () { pregunta(true); v.querySelector('button').focus(); });
   if (lee() === 'si') mide(); else if (!lee()) pregunta(true);
 })();
+}));

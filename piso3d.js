@@ -1,6 +1,11 @@
 /* El piso de «Quiénes somos», en 3D y sin librerías. Se gira arrastrando o con las flechas.
    Medidas en metros: x e y en planta, z hacia arriba. Si no hay WebGL se queda el dibujo fijo. */
-(function () {
+/* Safari puede ejecutar esto antes de tener los estilos: sin ellos no hay colores ni medidas, así que se espera a la hoja */
+(function (arranca) {
+var hoja = document.querySelector('link[rel=stylesheet]'), hecho = false;
+function ya() { if (!hecho) { hecho = true; arranca(); } }
+if (!hoja || hoja.sheet) ya(); else { hoja.addEventListener('load', ya); hoja.addEventListener('error', ya); addEventListener('load', ya); }
+}(function () {
 'use strict';
 var fig = document.querySelector('.casa'); if (!fig) return;
 var marco = fig.querySelector('.casa-marco'), lienzo = document.createElement('canvas'), H = document.documentElement;
@@ -288,6 +293,7 @@ marco.querySelector('.casa-vuelve').addEventListener('click', function () {
 lienzo.tabIndex = 0; lienzo.setAttribute('role', 'img'); lienzo.setAttribute('aria-label', marco.dataset.gira);
 marco.removeAttribute('role'); marco.removeAttribute('aria-label'); marco.insertBefore(lienzo, marco.firstChild); fig.classList.add('tresd');
 botones(); colores(); for (var i = 1; i < 8; i++) cae[i] = quieto ? 0 : 1; if (!quieto) giro = GIRO - 38 * RAD; else fig.classList.add('puesto');
+addEventListener('load', function () { colores(); pideme(); });
 new MutationObserver(function () { colores(); pideme(); }).observe(H, { attributes: true, attributeFilter: ['data-tema'] });
 new ResizeObserver(mide).observe(marco); mide();
 new IntersectionObserver(function (es) {
@@ -296,4 +302,4 @@ new IntersectionObserver(function (es) {
 }, { threshold: [0, .22] }).observe(marco);
 /* si el navegador retira la memoria gráfica, vuelve el dibujo fijo */
 lienzo.addEventListener('webglcontextlost', function () { solo = false; fig.classList.remove('tresd'); marco.setAttribute('role', 'img'); });
-}());
+}));
